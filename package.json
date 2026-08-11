@@ -1,0 +1,21 @@
+{
+  "name": "campusconnect",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "start": "npm run dev",
+    "dev:api": "npm --workspace @campusconnect/api run dev",
+    "dev:web": "npm --workspace @campusconnect/web run dev",
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:web\"",
+    "build": "npm --workspace @campusconnect/api run build && npm --workspace @campusconnect/web run build",
+    "lint": "echo \"Add linting scripts later\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "typescript": "^5.6.0"
+  }
+}
